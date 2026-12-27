@@ -20,7 +20,9 @@ def load_config(
     """Resolve Telegram credentials from explicit flags or environment variables."""
     resolved_id = api_id if api_id is not None else _parse_env_int("TG_API_ID")
     resolved_hash = (api_hash or os.getenv("TG_API_HASH") or "").strip()
-    resolved_session = session_path or Path(os.getenv("TG_SESSION_PATH") or "runtime/cleaner.session")
+    resolved_session = session_path or Path(
+        os.getenv("TG_SESSION_PATH") or "runtime/cleaner.session"
+    )
 
     if resolved_id is None or resolved_id <= 0:
         raise ValueError("Missing or invalid Telegram API ID (pass --api-id or set TG_API_ID).")
